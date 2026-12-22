@@ -341,3 +341,8 @@ h1{font-size:clamp(36px,6.2vw,76px);line-height:1.08;letter-spacing:-.015em;font
 .pfields dt{font-weight:700;color:var(--ink);font-size:15px;line-height:1.6}
 .pfields dd{margin:0;color:var(--ink);font-size:15.5px;line-height:1.75}
 @media (max-width:560px){.pfields .row{grid-template-columns:1fr;gap:2px;padding:8px 0}}
+
+/* 卡片整框可点：标题不做超链接样式；点卡片任意处跳转 */
+.mini > b a{color:inherit;text-decoration:none}
+.mini > b a:hover{text-decoration:none;color:var(--ink)}
+.mini > b a::after{content:"";position:absolute;inset:0;z-index:2}
