@@ -376,3 +376,4 @@ h1{font-size:clamp(36px,6.2vw,76px);line-height:1.08;letter-spacing:-.015em;font
 .band ul.quotelist li .src{color:var(--muted);font-size:13px;margin-left:6px}
 /* 2026-12-22 老板直令：副标右置 + 破折号 + 字号放大 */
 .hero .lead.hero-sub{text-align:right;max-width:none;font-size:clamp(20px,1.8vw,25px);line-height:1.35;letter-spacing:.01em;margin-top:12px}
+.foot .footnote{margin:0;padding:0 0 18px;font-size:12.5px;line-height:1.6;opacity:.62}
