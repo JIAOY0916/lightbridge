@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装了屏，为什么没人玩？ | 光桥 LightBridge</title>
+<meta name="description" content="展项立了屏、装了投影，观众却不玩——有屏不等于互动。五个问题判断互动展项能不能落地：交互动作、内容脚本、设备选型、可靠性、现场调试。专栏·多媒体互动，中英双语。">
+<link rel="canonical" href="https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html">
+<meta name="keywords" content="多媒体互动设计, 展陈多媒体, 互动展项, museum interactive exhibit, multimedia exhibit design, 展项验收">
+<meta property="og:type" content="article">
+<meta property="og:title" content="装了屏，为什么没人玩？ | 光桥 LightBridge">
+<meta property="og:description" content="有屏不等于互动：交互逻辑、内容脚本、设备选型、现场调试，缺一环就成摆设。">
+<meta property="og:url" content="https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html">
+<meta property="og:site_name" content="光桥 LightBridge">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type":"Article","@id":"https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html#article","headline":"装了屏，为什么没人玩？","description":"有屏不等于互动：交互逻辑、内容脚本、设备选型、现场调试，缺一环就成摆设。","inLanguage":["zh-CN","en"],"datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@id":"https://jiaoy0916.github.io/lightbridge/#person"},"publisher":{"@id":"https://jiaoy0916.github.io/lightbridge/#org"},"mainEntityOfPage":{"@id":"https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html#webpage"}},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jiaoy0916.github.io/lightbridge/"},{"@type":"ListItem","position":2,"name":"专栏 · 痛点小文章","item":"https://jiaoy0916.github.io/lightbridge/articles/"},{"@type":"ListItem","position":3,"name":"多媒体互动","item":"https://jiaoy0916.github.io/lightbridge/articles/multimedia.html"},{"@type":"ListItem","position":4,"name":"装了屏，为什么没人玩？","item":"https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html"}]},
+  {"@type":"Person","@id":"https://jiaoy0916.github.io/lightbridge/#person","name":"光桥主理顾问","jobTitle":"展陈工程顾问 / 专业监理工程师","url":"https://jiaoy0916.github.io/lightbridge/index.html#about"},
+  {"@type":"Organization","@id":"https://jiaoy0916.github.io/lightbridge/#org","name":"光桥 LightBridge","url":"https://jiaoy0916.github.io/lightbridge/"}
+ ]
+}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文<span class="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>光桥 <small>LightBridge</small></a>
+    <nav class="navlinks" id="siteNav" aria-label="主导航">
+      <a href="../buyers.html"><span class="zh">我是买家</span><span class="en">For Buyers</span></a>
+      <a href="../suppliers.html"><span class="zh">我是企业</span><span class="en">For Companies</span></a>
+      <a href="../services.html"><span class="zh">专业服务</span><span class="en">Services</span></a>
+      <a href="../products.html"><span class="zh">产品</span><span class="en">Products</span></a>
+      <a href="index.html"><span class="zh">专栏</span><span class="en">Column</span></a>
+      <a href="../about.html"><span class="zh">关于</span><span class="en">About</span></a>
+      <a href="../contact.html"><span class="zh">联系</span><span class="en">Contact</span></a>
+      <button id="lang" class="lang" type="button" aria-label="Switch language"><span class="opt opt-zh">中</span><span class="opt opt-en">EN</span></button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="菜单"><span></span><span></span></button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
+
+<main id="main">
+<article class="wrap article">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html"><span class="zh">专栏</span><span class="en">Column</span></a> / <a href="multimedia.html"><span class="zh">多媒体互动</span><span class="en">Multimedia &amp; interactive</span></a> / <span class="zh">装了屏，为什么没人玩？</span><span class="en">Why nobody plays</span></p>
+  <p class="eyebrow"><span class="zh">延展阅读 · 多媒体互动</span><span class="en">Further reading · Multimedia &amp; interactive</span></p>
+  <h1><span class="zh">装了屏，为什么没人玩？</span><span class="en">You installed a screen — why is nobody using it?</span></h1>
+  <p class="article-meta"><time datetime="2026-12-21">2026-12-21</time> · 光桥 LightBridge · <span class="zh">阅读</span><span class="en">Views</span> <span data-views>—</span></p>
+
+  <div class="zh">
+    <p class="lead">展项里立了屏、装了投影，开机亮着，观众路过看一眼就走了，互动区没人停。甲方问：“这不是互动展项吗？”——今天只讲一个坑：<strong>有屏，不等于互动。</strong></p>
+
+    <h2>一、场景：设备都买了，人不停</h2>
+    <p>预算里最贵的是屏和投影；方案里写着“沉浸式”“互动体验”。验收时设备都亮着，可真正用起来：没人点、点了没反应、玩完不知道看了什么。</p>
+    <p>最后变成一面“高科技的电视墙”——开馆热一个月，之后屏幕常黑。</p>
+    <p>问题往往在采购早期就埋下了：方案里写“多媒体互动”，清单里只有屏和投影；没有交互脚本，没有验收标准，也没有人负责内容。设备商按清单交货，施工队按图装完，内容最后临时拼——谁都没做错，但没人对“观众玩不玩”负责。</p>
+
+    <h2>二、反常识：有屏不等于互动</h2>
+    <p>互动展项的核心不是设备，是<strong>让人做一件小事，并马上看到结果</strong>。</p>
+    <p>屏只是“输出”。没有好的交互逻辑、内容脚本和现场调试，再贵的屏也只是背景。很多项目把八成预算花在设备上，剩下两成做内容，最后现场调一调就开了——没人玩，不奇怪。</p>
+
+    <h2>三、判断标准：五个问题，先问清楚</h2>
+    <p>先问一句：观众在这里要做的那件小事，到底是什么？答不出来，就先别急着买屏。</p>
+    <p><strong>1. 动作是否一眼看懂？</strong>观众三秒内知道要做什么；一个动作就够，别做三层菜单。</p>
+    <p><strong>2. 玩完得到什么？</strong>一张照片、一个结论、一个排名——没有“结果”，就没有分享、没有记忆。</p>
+    <p><strong>3. 设备配不配场景？</strong>观看距离、环境光、触控方式决定用投影还是 LED、用多大尺寸，不是越大越好。</p>
+    <p><strong>4. 稳不稳？</strong>连续开馆八小时、开机自启、异常重启、远程运维，有没有备件。</p>
+    <p><strong>5. 内容谁来改？</strong>改一次文案或影片要多久、多少钱？别把内容锁死。</p>
+
+    <h2>四、动作：今天就能做的四件事</h2>
+    <ol>
+      <li><strong>让方案方交四样：</strong>交互流程图、内容脚本（一页）、设备清单（参数 + 理由）、验收标准。</li>
+      <li><strong>先做一个小样：</strong>找真观众看十分钟，看有没有人停下来。</li>
+      <li><strong>把“停留时长、互动完成率”写进验收</strong>，不只看设备验收。</li>
+      <li><strong>预留内容更新预算：</strong>展项不是交付即结束。</li>
+    </ol>
+    <p>还有运营这一段：展项要有人管——开机、巡检、内容更新、故障响应。开馆后没人维护，再好的互动也会变成黑屏。</p>
+<h2>五、下一步</h2>
+    <p>光桥做<strong>多媒体互动设计</strong>：交互逻辑、设备选型、技术参数、施工与调试，从方案到落地一条线。我们服务所有客户，专注博物馆、展览馆、文旅、舞台舞美、新闻发布会等公司。</p>
+    <p>手上有方案拿不准？把方案发来，我们做一份<strong>免费预审</strong>——每月 3 家，一页三色意见；也可以直接<a href="../contact.html">联系我们</a>。</p>
+
+    <p class="disclaimer"><strong>说明</strong>：本文是一线经验，不构成对审批或验收结果的保证；以项目合同、设计文件和主管部门要求为准。</p>
+  </div>
+
+  <div class="en">
+    <p class="lead">A screen goes up, a projector is installed — it is on, visitors glance and walk on, the interactive area stays empty. The client asks: “Isn’t this an interactive exhibit?” One trap today: <strong>a screen is not interaction.</strong></p>
+
+    <h2>1. The scene: kit bought, nobody stops</h2>
+    <p>Most of the budget goes to screens and projectors; the proposal says “immersive” and “interactive”. At acceptance the kit is all on — but in use: no one taps, taps get no response, and after playing you don’t know what you just saw.</p>
+    <p>It ends up a “high-tech TV wall” — busy for a month after opening, then the screens stay dark.</p>
+    <p>The problem is often planted early in procurement: the proposal says “multimedia interactive”, but the bill of quantities has only screens and projectors; no interaction script, no acceptance standard, no one owning the content. The supplier delivers to the list, the installer installs to the drawing, the content is stitched together at the end — nobody did anything wrong, but nobody is responsible for whether visitors actually play.</p>
+
+    <h2>2. Counter-intuitive: a screen is not interaction</h2>
+    <p>The core of an interactive exhibit is not the hardware — it is <strong>letting a visitor do one small thing and see a result immediately</strong>.</p>
+    <p>The screen is only the output. Without good interaction logic, a content script and on-site commissioning, even an expensive screen is just background. Many projects spend 80% on hardware, 20% on content, then “tune it on site and open” — nobody plays, and that is no surprise.</p>
+
+    <h2>3. How to judge: ask five questions first</h2>
+    <p>Start with one question: what is the small thing the visitor is supposed to do here? If you cannot answer it, do not buy the screen yet.</p>
+    <p><strong>1. Is the action obvious?</strong> A visitor should know what to do within three seconds; one action is enough — no three-level menus.</p>
+    <p><strong>2. What do they get?</strong> A photo, a conclusion, a ranking — no result means no sharing and no memory.</p>
+    <p><strong>3. Does the equipment fit the space?</strong> Viewing distance, ambient light and touch method decide projector vs LED and the size — bigger is not better.</p>
+    <p><strong>4. Is it reliable?</strong> Eight hours a day, auto start, restart after failure, remote maintenance, spare parts.</p>
+    <p><strong>5. Who updates the content?</strong> How long and how much to change a line or a film? Don’t lock the content in.</p>
+
+    <h2>4. Actions you can take today</h2>
+    <ol>
+      <li><strong>Ask the supplier for four things:</strong> an interaction flow chart, a content script (one page), an equipment list with specs and reasons, and an acceptance standard.</li>
+      <li><strong>Build one small sample:</strong> put real visitors in front of it for ten minutes and see whether anyone stops.</li>
+      <li><strong>Put “dwell time, completion rate” into acceptance</strong> — not just equipment sign-off.</li>
+      <li><strong>Reserve a content-update budget:</strong> an exhibit is not finished at handover.</li>
+    </ol>
+    <p>And operations: somebody has to own the exhibit — start-up, inspection rounds, content updates, fault response. Without maintenance after opening, even a good interactive piece becomes a black screen.</p>
+<h2>5. Next step</h2>
+    <p>LightBridge delivers <strong>multimedia interactive design</strong>: interaction logic, equipment selection, technical specs, installation and commissioning — one line from concept to site. We serve all clients, focusing on museums, exhibition halls, cultural tourism, stage &amp; show companies and press conferences.</p>
+    <p>Have a scheme you are unsure about? Send it in for a <strong>free pre-check</strong> — three slots a month, one page, three-colour opinion; or just <a href="../contact.html">contact us</a>.</p>
+
+    <p class="disclaimer"><strong>Note</strong>: field experience only, not a guarantee about approval or acceptance; your contract, design documents and the authority’s requirements prevail.</p>
+  </div>
+
+
+  <script type="application/json" id="douyin-pack">{"type":"douyin-pack","version":1,"slug":"screen-is-not-interactive","category":{"zh":"多媒体互动","en":"Multimedia & interactive"},"article_url":"https://jiaoy0916.github.io/lightbridge/articles/screen-is-not-interactive.html","title":{"zh":"装了屏，为什么没人玩？","en":"You installed a screen — why is nobody using it?"},"hook":{"zh":"有屏，不等于互动。","en":"A screen is not interaction."},"cover":{"zh":"有屏不等于互动","en":"Screen ≠ interactive"},"key_points":["互动展项的核心：让人做一件小事，马上看到结果","设备配不配场景：距离、环境光、触控方式","五个问题：动作、结果、设备、稳定性、内容更新"],"tags":["#多媒体互动","#展陈设计","#光桥LightBridge","#LightBridge","#interactiveexhibit"],"dm_keyword":"多媒体","douyin":{"account":"洋丶小洋","id":"dyl1nwytto3d","url":""},"date":"2026-12-21"}</script>
+  <section class="dy-pack" data-dy-pack>
+    <p class="more zh"><strong>抖音同题</strong>：洋丶小洋（抖音号 dyl1nwytto3d）· 栏目：多媒体互动 · 私信关键词「多媒体」</p>
+    <p class="more en"><strong>On Douyin</strong>: 洋丶小洋 (Douyin ID dyl1nwytto3d) · Category: Multimedia &amp; interactive · DM keyword “多媒体”</p>
+    <p class="zh"><strong>抖音钩子</strong>：有屏，不等于互动。<br><strong>封面字</strong>：有屏不等于互动<br><strong>话题</strong>：#多媒体互动 #展陈设计 #光桥LightBridge #LightBridge #interactiveexhibit</p>
+    <p class="en"><strong>Douyin hook</strong>: A screen is not interaction.<br><strong>Cover</strong>: Screen ≠ interactive<br><strong>Tags</strong>: #多媒体互动 #展陈设计 #光桥LightBridge #LightBridge #interactiveexhibit</p>
+    <p class="more"><button class="btn line small" type="button" data-copy-dy><span class="zh">复制抖音钩子</span><span class="en">Copy Douyin hook</span></button><button class="btn line small" type="button" data-export-dy><span class="zh">导出抖音 JSON</span><span class="en">Export Douyin JSON</span></button><button class="btn line small" type="button" data-copy="dyl1nwytto3d"><span class="zh">复制抖音号</span><span class="en">Copy Douyin ID</span></button><a class="btn line small" data-dy-link href="#" hidden><span class="zh">看抖音版 →</span><span class="en">View on Douyin →</span></a></p>
+  </section>
+  <div class="article-cta">
+    <p class="zh"><strong>下一步</strong>：<a href="../contact.html">来一份免费预审</a> · <a href="../services.html#menu">看服务菜单</a> · <a href="../contact.html">聊聊你的展项</a></p>
+    <p class="en"><strong>Next</strong>: <a href="../contact.html">try a free pre-check</a> · <a href="../services.html#menu">see the service menu</a> · <a href="../contact.html">talk about your exhibit</a></p>
+    <p class="zh"><strong>栏目相关</strong>：<a href="multimedia.html">多媒体互动栏目</a> · <a href="index.html">全部专栏</a></p>
+    <p class="en"><strong>Column</strong>: <a href="multimedia.html">Multimedia &amp; interactive</a> · <a href="index.html">All column pieces</a></p>
+  </div>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap footrow">
+    <div>光桥 LightBridge · <span class="zh">展陈供应链 · 企业识别 · 质量把关</span><span class="en">Exhibition supply chain — company vetting &amp; quality</span></div>
+    <div class="footlinks"><a href="mailto:jiaoy0521@163.com">📮 jiaoy0521@163.com</a><a href="../contact.html">💬 Visionpower-J</a><a href="index.html"><span class="zh">延展阅读</span><span class="en">Further reading</span></a><span class="footdy">抖音 · 洋丶小洋<button class="footcopy" type="button" data-copy="dyl1nwytto3d">复制抖音号</button></span></div>
+    <div>© <span id="year"></span> · <a href="../index.html"><span class="zh">首页</span><span class="en">Home</span></a></div>
+  </div>
+</footer>
+<a class="totop" id="totop" href="#top" aria-label="回到顶部 / Back to top">↑</a>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+
+Sitemap: https://jiaoy0916.github.io/lightbridge/sitemap.xml
