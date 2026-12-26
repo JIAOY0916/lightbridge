@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光桥 LightBridge · 站点访问统计（内部）</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0a0f14;--paper:#f6f5f0;--muted:#5f6a66;--line:#e3e0d6;--brand:#0f6b5c}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;margin:0 0 6px}p.note{color:var(--muted);font-size:13px;margin:0 0 18px}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:150px}
+.sum b{display:block;font-size:24px}.sum span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f1efe9;color:var(--muted);font-weight:600;font-size:12.5px}
+tr:last-child td{border-bottom:0}td.n{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>站点访问统计（内部，noindex）</h1>
+<p class="note">数据源：Abacus 公共计数器（无 cookie）· 每会话每页记 1 次 · 统计从 2026-12-26 接入起有效 · 本页不对外。</p>
+<div class="sum">
+  <div><b id="tPages">—</b><span>有访问页面</span></div>
+  <div><b id="tViews">—</b><span>页面浏览合计</span></div>
+  <div><b id="tTime">—</b><span>最近更新</span></div>
+</div>
+<table>
+  <thead><tr><th>页面</th><th>路径</th><th style="text-align:right">浏览</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="3">加载中…</td></tr></tbody>
+</table>
+</div>
+<script>
+(function(){
+  var NS='lightbridge-guangqiao', BASE='https://abacus.jasoncameron.dev';
+  function keyOf(path){ var p=path.replace(/^\/lightbridge/, '').replace(/^\//,'').replace(/\.html$/,'').replace(/\/index$/,''); if(!p||p==='index') p='home'; return 'pv-'+p.replace(/[^a-zA-Z0-9_-]+/g,'-'); }
+  function get(url){ return fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
+  fetch('sitemap.xml').then(function(r){ return r.text(); }).then(function(xml){
+    var doc=new DOMParser().parseFromString(xml,'text/xml');
+    var locs=[].map.call(doc.querySelectorAll('loc'), function(n){ return n.textContent; });
+    var pages=locs.map(function(u){ var p=u.replace(/^https?:\/\/[^/]+\/lightbridge\/?/, ''); if(!p) p='index.html'; return {url:u, path:'/'+p, key:keyOf('/'+p)}; });
+    return Promise.all(pages.map(function(pg){ return get(BASE+'/get/'+NS+'/'+pg.key).then(function(j){ pg.views=(j&&typeof j.value==='number')?j.value:0; return pg; }); }));
+  }).then(function(pages){
+    pages.sort(function(a,b){ return b.views-a.views; });
+    var tot=pages.reduce(function(s,p){ return s+p.views; },0);
+    var withV=pages.filter(function(p){ return p.views>0; }).length;
+    document.getElementById('tViews').textContent=tot;
+    document.getElementById('tPages').textContent=withV;
+    document.getElementById('tTime').textContent=new Date().toLocaleString();
+    var tb=document.getElementById('rows'); tb.innerHTML='';
+    pages.forEach(function(p){
+      var tr=document.createElement('tr');
+      var td1=document.createElement('td'); var a=document.createElement('a'); a.href=p.url; a.textContent=p.key.replace(/^pv-/,''); a.style.textDecoration='none'; td1.appendChild(a);
+      var td2=document.createElement('td'); td2.textContent=p.path; td2.style.color='#5f6a66';
+      var td3=document.createElement('td'); td3.className='n'; td3.textContent=p.views;
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tb.appendChild(tr);
+    });
+  }).catch(function(e){
+    document.getElementById('rows').innerHTML='<tr><td colspan="3">读不到统计：'+String(e&&e.message||e)+'</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>

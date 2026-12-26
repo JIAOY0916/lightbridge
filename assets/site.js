@@ -263,4 +263,52 @@
   if (dyPack && dyPack.douyin && dyPack.douyin.url) {
     for (var qd = 0; qd < dyLinks.length; qd++) { dyLinks[qd].href = dyPack.douyin.url; dyLinks[qd].removeAttribute('hidden'); }
   }
+
+  // 9) 留资来源（utm_* / 落地页 / referrer）→ 自动写进所有表单的隐藏字段
+  (function () {
+    function qs(n) { try { return new URLSearchParams(location.search).get(n) || ''; } catch (e) { return ''; } }
+    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var STORE = 'lb_src_v1';
+    var now = {};
+    for (var i = 0; i < KEYS.length; i++) { var v = qs(KEYS[i]); if (v) now[KEYS[i]] = v; }
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+    if (!saved && (now.utm_source || now.utm_medium || now.utm_campaign)) {
+      saved = { utm_source: now.utm_source || '', utm_medium: now.utm_medium || '', utm_campaign: now.utm_campaign || '', utm_term: now.utm_term || '', utm_content: now.utm_content || '', landing_page: (location.pathname.replace(/^\/lightbridge/, '') || '/'), referrer: document.referrer || '', first_seen: new Date().toISOString() };
+      try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+    }
+    var src = (now.utm_source || now.utm_medium || now.utm_campaign) ? now : (saved || {});
+    var data = {
+      utm_source: src.utm_source || '(direct)',
+      utm_medium: src.utm_medium || '',
+      utm_campaign: src.utm_campaign || '',
+      utm_content: src.utm_content || '',
+      landing_page: src.landing_page || (location.pathname.replace(/^\/lightbridge/, '') || '/'),
+      referrer: saved ? (saved.referrer || document.referrer || '') : (document.referrer || '')
+    };
+    var forms = document.querySelectorAll('form');
+    for (var f = 0; f < forms.length; f++) {
+      for (var k in data) {
+        if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
+        var inp = forms[f].querySelector('input[name="' + k + '"]');
+        if (!inp) {
+          inp = document.createElement('input'); inp.type = 'hidden'; inp.name = k;
+          forms[f].appendChild(inp);
+        }
+        inp.value = data[k] || '';
+      }
+    }
+  })();
+
+  // 10) 站点访问统计（Abacus 公共计数器，无 cookie；同一会话同一个页面只记 1 次）
+  (function () {
+    if (typeof countHit !== 'function') return;
+    var p = location.pathname.replace(/^\/lightbridge/, '').replace(/^\//, '').replace(/\.html$/, '').replace(/\/index$/, '');
+    if (!p || p === 'index') p = 'home';
+    var key = 'pv-' + p.replace(/[^a-zA-Z0-9_-]+/g, '-');
+    var seenKey = 'lb-pvseen-' + key, seen = false;
+    try { seen = sessionStorage.getItem(seenKey) === '1'; } catch (e) {}
+    if (seen) return;
+    countHit(key).then(function () { try { sessionStorage.setItem(seenKey, '1'); } catch (e) {} });
+  })();
 })();
