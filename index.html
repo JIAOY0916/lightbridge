@@ -116,7 +116,24 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/style.css?v=20261226a">
-</head>
+<style id="hero2-css">
+.hero2{position:relative;height:min(92vh,900px);min-height:560px;overflow:hidden;background:#0A0F14 url(assets/hero/hero_poster.jpg) center/cover no-repeat;color:#FFF4DC}
+.hero2 .hero2-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.45) 0%,rgba(8,10,12,0) 13%),linear-gradient(90deg,rgba(8,10,12,.62) 0%,rgba(8,10,12,.38) 30%,rgba(8,10,12,.05) 55%,transparent 70%)}
+.hero2 .hero2-copy{position:absolute;left:36px;top:50%;transform:translateY(-50%);width:min(560px,44vw);z-index:2}
+.hero2 .eyebrow2{font-size:12px;letter-spacing:.22em;color:#E7B85A;margin:0 0 20px;text-transform:uppercase}
+.hero2 h1.h2t{font-size:clamp(30px,4.5vw,62px);font-weight:500;line-height:1.22;letter-spacing:.02em;margin:0 0 18px;color:#FFF4DC}
+.hero2 .sub2{font-size:16px;color:#C9C2B4;letter-spacing:.04em;margin:0 0 30px}
+.hero2 .btns2{display:flex;gap:14px;flex-wrap:wrap}
+.hero2 .btn2{border-radius:999px;padding:13px 26px;font-size:14px;text-decoration:none;display:inline-block}
+.hero2 .btn2.gold2{background:linear-gradient(135deg,#EFD79A,#D2AC61);color:#161208;font-weight:600}
+.hero2 .btn2.ghost2{border:1px solid rgba(255,255,255,.28);color:#FFF4DC;background:rgba(8,10,12,.35)}
+.hero2 .stats2{position:absolute;left:36px;right:36px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14);z-index:2}
+.hero2 .stat2{padding:12px 20px 0 0}
+.hero2 .stat2 b{display:block;font-size:22px;font-weight:500;color:#FFF4DC}
+.hero2 .stat2 b span{font-size:12px;color:#B9B2A4;margin-left:4px;font-weight:400}
+.hero2 .stat2 small{color:#B9B2A4;font-size:11px;letter-spacing:.08em}
+@media (max-width:860px){.hero2{height:min(88vh,760px);min-height:500px;background-position:right center}.hero2 .hero2-copy{left:18px;right:18px;width:auto;top:42%}.hero2 .sub2{font-size:13px;margin-bottom:18px}.hero2 .stats2{left:18px;right:18px;bottom:12px;grid-template-columns:repeat(2,1fr);border-top:0}.hero2 .stat2{padding:7px 0 0;border-top:1px solid rgba(255,255,255,.14)}.hero2 .stat2 b{font-size:18px}}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">跳到正文<span class="en">Skip to content</span></a>
 
@@ -140,24 +157,23 @@
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <span class="glow"></span>
-    <span class="glow2"></span>
-    <span class="beam b1"></span>
-    <span class="beam b2"></span>
-    <span class="beam b3"></span>
-    <span class="hero-word">LIGHT</span>
-  </div>
-  <div class="wrap hero-inner">
-    <p class="eyebrow"><span class="zh">光桥 LightBridge</span><span class="en">LightBridge</span></p>
-    <h1><span class="zh">相信光桥，相信执行的力量。</span><span class="en h1en">Believe in LightBridge —<br><em>believe in the power of execution.</em></span></h1>
-    <p class="lead zh hero-sub">——像光一样，穿透一切屏障</p>
-    <p class="lead en hero-sub">— Like light, piercing through every barrier</p>
-    <div class="cta">
-      <a class="btn gold" href="services.html"><span class="zh">看专业服务</span><span class="en">See the services</span></a>
-      <a class="btn ghost" href="services/free-precheck.html"><span class="zh">免费预审</span><span class="en">Free pre-check</span></a>
+<section class="hero2" id="hero2">
+  <div class="hero2-bg" aria-hidden="true"></div>
+  <div class="hero2-veil"></div>
+  <div class="hero2-copy">
+    <p class="eyebrow2">光桥 LightBridge · 展陈全过程咨询</p>
+    <h1 class="h2t">相信光桥，<br>相信执行的力量。</h1>
+    <p class="sub2">——像光一样，穿透一切屏障</p>
+    <div class="btns2">
+      <a class="btn2 gold2" href="services.html">看专业服务 →</a>
+      <a class="btn2 ghost2" href="services/free-precheck.html">免费预审 · 先试一份</a>
     </div>
+  </div>
+  <div class="stats2">
+    <div class="stat2"><b>17<span>项</span></b><small>专业服务</small></div>
+    <div class="stat2"><b>1<span>个工作日</span></b><small>回复</small></div>
+    <div class="stat2"><b>2–3<span>个工作日</span></b><small>收齐后出意见</small></div>
+    <div class="stat2"><b>3<span>色</span></b><small>绿 / 黄 / 红 · 带出处</small></div>
   </div>
 </section>
 <section class="wrap block" id="services">
