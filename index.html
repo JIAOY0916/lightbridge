@@ -117,7 +117,8 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/style.css?v=20261226a">
 <style id="hero-bg-img">
-.hero{background:#0A0F14 url(assets/hero/hero_people.jpg) center 30%/cover no-repeat !important}
+@media (min-width:861px){.hero{background-position:center 5% !important;min-height:min(92vh,880px) !important;display:flex;align-items:center;padding-top:0 !important;padding-bottom:0 !important}}
+@media (max-width:860px){.hero{background-position:65% 25% !important}}
 .hero .hero-bg{background:linear-gradient(90deg,rgba(8,10,12,.90) 0%,rgba(8,10,12,.55) 40%,rgba(8,10,12,.08) 68%,transparent 82%)}
 .hero .hero-sub{text-shadow:0 2px 18px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
 .hero .hero-bg .glow,.hero .hero-bg .glow2,.hero .hero-bg .beam,.hero .hero-bg .hero-word{display:none !important}
