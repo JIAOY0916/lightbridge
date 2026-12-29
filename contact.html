@@ -168,6 +168,8 @@
         </div>
       </div>
       <p class="contactnote zh">买家采购可以走<a href="buyers.html">采购需求表单</a>；企业登记走<a href="suppliers.html">企业登记表单</a>，都更快。</p>
+      <p class="contactnote zh">报审预审咨询：先看<a href="services/submittal-pre-review.html#checklist">客户资料清单（6 项）</a>（也可<a href="assets/downloads/submittal-pre-review-checklist.pdf" download>下载 PDF</a>）；只收已脱敏件。</p>
+      <p class="contactnote en">For submittal pre-review, see the <a href="services/submittal-pre-review.html#checklist">6-item document checklist</a> (or <a href="assets/downloads/submittal-pre-review-checklist.pdf" download>download the PDF</a>). Redacted copies only.</p>
       <p class="contactnote en">For sourcing use the <a href="buyers.html">buyer request form</a>; for companies use <a href="suppliers.html">company registration</a> — both are faster.</p>
     </div>
 
@@ -192,10 +194,28 @@
         <div class="field">
           <label for="topic"><span class="zh">想聊什么？</span><span class="en">What is it about?</span></label>
           <select id="topic" name="topic">
+            <option value="submittal-pre-review" data-zh="报审预审" data-en="Submittal pre-review">报审预审</option>
             <option value="consulting" data-zh="专业服务咨询" data-en="Consulting">专业服务咨询</option>
             <option value="buyer" data-zh="买家采购" data-en="Sourcing">买家采购</option>
             <option value="company" data-zh="企业登记" data-en="Company registration">企业登记</option>
             <option value="other" data-zh="其他" data-en="Other">其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="report_type"><span class="zh">报审品种（选填）</span><span class="en">Report category (optional)</span></label>
+          <input id="report_type" name="report_type" placeholder="例如：灯具 / 展柜 / 多媒体设备" data-ph-zh="例如：灯具 / 展柜 / 多媒体设备" data-ph-en="e.g. lighting, showcase, multimedia">
+        </div>
+        <div class="field">
+          <label for="stuck_step"><span class="zh">卡在哪一步（选填）</span><span class="en">Where are you stuck? (optional)</span></label>
+          <input id="stuck_step" name="stuck_step" placeholder="例如：报了被退 / 不知道缺哪一页 / 担心未批先用" data-ph-zh="例如：报了被退 / 不知道缺哪一页 / 担心未批先用" data-ph-en="e.g. rejected before / not sure what's missing / worried about using before approval">
+        </div>
+        <div class="field">
+          <label for="materials_ready"><span class="zh">材料齐不齐（选填）</span><span class="en">Are materials ready? (optional)</span></label>
+          <select id="materials_ready" name="materials_ready">
+            <option value="ready" data-zh="齐了" data-en="All ready">齐了</option>
+            <option value="partial" data-zh="差一点" data-en="Almost there">差一点</option>
+            <option value="not_ready" data-zh="还不齐" data-en="Not yet">还不齐</option>
+            <option value="unsure" data-zh="不确定" data-en="Not sure">不确定</option>
           </select>
         </div>
         <div class="field">
@@ -222,7 +242,7 @@
     <div class="footlinks"><a href="mailto:jiaoy0521@163.com">📮 jiaoy0521@163.com</a><a href="contact.html">💬 Visionpower-J</a><a href="articles/index.html"><span class="zh">延展阅读</span><span class="en">Further reading</span></a><span class="footdy">抖音 · 洋丶小洋<button class="footcopy" type="button" data-copy="dyl1nwytto3d">复制抖音号</button></span></div>
     <div>© <span id="year"></span> · <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a></div>
   </div>
-  <p class="footnote wrap">光桥不承诺过审或中标；意见以合同、招标文件与主管部门要求为准。</p>
+  <p class="footnote wrap">光桥不承诺过审或中标，不签字、不盖章、不出「合格」结论，不报价；免费预审名额以站内公告为准。意见以合同、招标文件与主管部门要求为准。</p>
 </footer>
 <a class="totop" id="totop" href="#top" aria-label="回到顶部 / Back to top">↑</a>
 <script src="assets/site.js"></script>
